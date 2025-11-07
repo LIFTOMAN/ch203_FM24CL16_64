@@ -310,7 +310,7 @@ void MAIN_WHILE()
         IO::ToggleOutput(C_13);
     }
 
-    if (millis() - ti_B > 1900)
+    if (millis() - ti_B > 2000)
     {
         ti_B = millis();
 
