@@ -314,7 +314,7 @@ void MAIN_WHILE()
     {
         ti_B = millis();
 
-        static uint8_t cn = 0x00;
+        //static uint8_t cn = 0x00;
 
         //uint8_t mdta = FRAM_ReadByte(cn++);
 
