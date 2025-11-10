@@ -16,18 +16,16 @@ B3       <-> GND
 #include "debug.h"
 
 #define FRAM_ADDRESS 0xA0  // >A0< FRAM address (1 0 1 0 A2 A1 A0)
-#define INT_ADDR_BYTES 1      // FM24CL16=>1 FM24CL64=>2
+#define INT_ADDR_BYTES 2      // FM24CL16=>1 FM24CL64=>2
 // на маленьких ПЗУ старшие биты uint_16t плюсуются к адресу 0xA0
 // внутренний адрес задаётся 1 байтом
 //
 // на больших ПЗУ 0xA0 плюсуется с пинами адреса на камне
 // внутренний адрес занимает 2 байтами
+//===============================================================//
 
-#define WP_WRITE_EN GPIO_WriteBit(GPIOB, 5, Bit_RESET);
-#define WP_WRITE_DIS GPIO_WriteBit(GPIOB, 5, Bit_SET);
-
-#define FM24_POWER_ON GPIO_WriteBit(GPIOB, 4, Bit_SET);
-#define FM24_POWER_OFF GPIO_WriteBit(GPIOB, 4, Bit_RESET);
+#define WP_WRITE_EN GPIO_WriteBit(GPIOB, GPIO_Pin_5, Bit_RESET)
+#define WP_WRITE_DIS GPIO_WriteBit(GPIOB, GPIO_Pin_5, Bit_SET)
 
 uint16_t phy_addr;
 
@@ -191,7 +189,7 @@ uint8_t FRAM_WriteByte(uint16_t addr, uint8_t data)
     return 1;
 }
 
-uint8_t FRAM_Clear_Page(uint16_t addr)
+uint8_t FRAM_Clear_Page_256(uint16_t addr)
 {
     if (!I2C_Start()) return 0;
 
@@ -308,7 +306,7 @@ uint16_t FRAM_ReadBuffer(uint16_t addr, uint8_t* buffer, uint16_t len)
         I2C_Write(addr >> 8);    // addr MSB
         I2C_Write(addr & 0xFF);  // addr LSB
     }
-    I2C_Stop();///test
+    //I2C_Stop();///test
 
     // Restart for read
     if (!I2C_Start()) return 0;
